@@ -520,7 +520,7 @@ Claude Code sends the hook's [JSON input](#hook-input-and-output) as the POST re
 
 Error handling differs from command hooks; see [HTTP response handling](#http-response-handling).
 
-This example sends `PreToolUse` events to a local validation service, authenticating with a token from the `MY_TOKEN` environment variable:
+This example sends each `PreToolUse` event for the Bash tool to a service that checks the command, authenticating with a token from the `MY_TOKEN` environment variable:
 
 ```json theme={null}
 {
@@ -531,7 +531,7 @@ This example sends `PreToolUse` events to a local validation service, authentica
         "hooks": [
           {
             "type": "http",
-            "url": "http://localhost:8080/hooks/pre-tool-use",
+            "url": "https://hooks.example.com/pre-tool-use",
             "timeout": 30,
             "headers": {
               "Authorization": "Bearer $MY_TOKEN"
@@ -825,7 +825,7 @@ Some events have their own rules:
 
 * **`WorktreeCreate`**: any non-zero exit code makes worktree creation fail, whatever your JSON says.
 * **`WorktreeRemove`**: any non-zero exit code makes worktree removal fail if the directory still exists afterward.
-* **`Stop`, `SubagentStop`, `TaskCompleted`, and a plugin's `UserPromptSubmit` hook**: when your hook exits 2 with nothing on stdout and its stderr says a file is missing, such as `No such file or directory`, Claude Code treats the run as a non-blocking error.
+* **`Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle`, and a plugin's `UserPromptSubmit` hook**: when stdout is blank and stderr contains `No such file` or `can't open` in any letter case, Claude Code assumes a missing script, so exit 2 is a non-blocking error. Correct the script path if it's wrong. Otherwise, print [`decision: "block"` JSON with a `reason`](#decision-control) on stdout and exit 0.
 * **`Elicitation` and `ElicitationResult`**: Claude Code applies your `hookSpecificOutput` when your hook exits 0, and ignores it on any other exit code.
 * **Events that discard hook output, such as `StopFailure`**: Claude Code ignores your JSON on any exit code, apart from side-effect fields like `terminalSequence`, which still fire.
 
@@ -1384,7 +1384,7 @@ If your plugin's SessionStart hook supplies `initialUserMessage` or `sessionTitl
 
 To make skills that a SessionStart hook installs available in the same session, return `reloadSkills`. Skill discovery normally runs before SessionStart hooks finish, so without it, files a hook writes into `~/.claude/skills/` or `.claude/skills/` can be missing when the first prompt runs.
 
-This example syncs a shared skills repository and requests the re-scan:
+This example syncs a repository that has one `SKILL.md` at its root, then requests the re-scan:
 
 ```bash theme={null}
 #!/bin/bash
@@ -1395,7 +1395,7 @@ git -C ~/.claude/skills/team-skills pull --quiet 2>/dev/null || \
 echo '{"hookSpecificOutput": {"hookEventName": "SessionStart", "reloadSkills": true}}'
 ```
 
-The repository URL is a placeholder. Replace it with your skills repository's HTTPS or SSH URL. With `protocol.file.allow=never` in the command, you can't clone from a folder path.
+The repository URL is a placeholder. Replace it with your skill repository's HTTPS or SSH URL. With `protocol.file.allow=never` in the command, you can't clone from a folder path.
 
 #### Persist environment variables
 
