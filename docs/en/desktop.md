@@ -682,7 +682,7 @@ In a local session or an [SSH session](#ssh-sessions), click **+** next to the p
 
 To enable, disable, or uninstall plugins when the **+** menu shows **Plugins**, select **Plugins > Manage plugins**. In a local session, you can also click **Customize** or **Plugins** in the sidebar.
 
-You can scope plugins to your user account, a specific project, or local-only. If your organization manages plugins centrally, those plugins are available in desktop sessions the same way they are in the CLI, except the ones the desktop app [withholds under `disableSideloadFlags`](https://code.claude.com/docs/en/settings-reference#disablesideloadflags).
+You can scope plugins to your user account, a specific project, or local-only. If your organization manages plugins centrally, those plugins are available in local sessions the same way they are in the CLI, except the ones the desktop app [withholds under `disableSideloadFlags`](https://code.claude.com/docs/en/settings-reference#disablesideloadflags).
 
 > [!NOTE]
 >
@@ -1429,7 +1429,7 @@ File edits and some tools can fail while Desktop is disconnected. If the task ne
   Under folder restrictions, behind a [corporate launcher](https://code.claude.com/docs/en/corporate-launcher.md), or before Claude Desktop v5.11492.0, new workflows can't start while Desktop is disconnected.
 
   Otherwise, approve a workflow before the long task: ask Claude for one in a session on the remote machine, and [approve it](https://code.claude.com/docs/en/workflows.md#approve-the-plan-before-it-runs) if Desktop asks. Then open a new session for the long task, because the approval takes effect only in sessions that you open afterward. In the new session, choose a [permission mode](#choose-a-permission-mode) that doesn't ask before each workflow, such as Auto, and [test the remote machine](#prepare-a-long-task) first.
-* **MCP servers**: MCP servers that Claude Code starts on the remote machine don't run through Desktop, so Claude can still call their tools. Servers from `claude_desktop_config.json` are among them only if Desktop doesn't use its [built-in SSH client](#worktree-edits-while-disconnected). Otherwise, and on [some Windows remote machines](#windows-remote-machines), Claude can't call their tools while Desktop is disconnected.
+* **MCP servers**: MCP servers that Claude Code starts on the remote machine don't run through Desktop, so Claude can still call their tools. To keep the tools of servers from `claude_desktop_config.json` working too, update to Claude Desktop v5.11492.0 or later, because earlier versions lose them where Desktop uses its [built-in SSH client](#worktree-edits-while-disconnected). On [some Windows remote machines](#windows-remote-machines), keep Desktop connected, because Claude can't call those tools without it.
 
 > [accordion] When edits in a worktree keep working
 >
@@ -1638,9 +1638,26 @@ To keep fail2ban from banning an address for Desktop's tests, change one of two 
 * **`mode`**: set it to `normal` wherever your jail sets it, in a `mode` line or in the brackets of a line such as `filter = sshd[mode=aggressive]`. You give up every count that only the other modes make, for example of clients that connect and leave without trying to log in.
 * **`ignoreip`**: set it to the addresses that people connect from, for example `ignoreip = 203.0.113.7`. fail2ban then counts nothing from those addresses, failed logins included.
 
+#### Skills, hooks, and settings from your computer
+
+Desktop doesn't copy your `~/.claude/skills/` folder, or the hooks and other settings in your `~/.claude/settings.json`, to the remote machine. To use your skills, hooks, and settings in an SSH session, set them up in `~/.claude/` in your home directory on the remote machine.
+
+Copy any scripts that your hooks run too, and change the hooks to the scripts' paths on that machine. For a project's own settings, copy any `.claude/` file that the project folder on the remote machine lacks, such as `settings.local.json`, which Git usually excludes. Then start a new session. If a skill, hook, or setting still does nothing, see [Debug your configuration](https://code.claude.com/docs/en/debug-your-config.md).
+
+#### MCP servers from `claude_desktop_config.json`
+
+In an SSH session, most MCP servers from `claude_desktop_config.json` start on the remote machine, so install the commands that they run on the remote machine. Check for these causes if a server is missing, fails to start, or stops responding:
+
+* **Absolute path**: Desktop omits some servers whose command is an absolute path, such as one under `/Users/`, `/opt/homebrew/`, or `/Applications/`. Where you can, give the command as a bare name, such as `npx`, or [set the server up on the remote machine](#use-mcp-servers-set-up-on-the-remote-machine).
+* **Environment variables**: from a server's `env` in `claude_desktop_config.json`, Desktop sends only names that start with `MCP_` and a few fixed names, such as `DEBUG` and `NODE_ENV`. If a server needs others, [set it up on the remote machine](#use-mcp-servers-set-up-on-the-remote-machine).
+* **No server appears**: if Desktop finds a [`managed-mcp.json`](https://code.claude.com/docs/en/managed-mcp#exclusive-control-with-managed-mcp-json) file on the remote machine, it sends none of these servers. Ask your administrator to add the server to that file.
+* **Desktop disconnected**: on some remote machines, Claude can't call these servers' tools while Desktop is disconnected. See the **MCP servers** entry under [Limits while Desktop is disconnected](#limits-while-desktop-is-disconnected).
+
+Keep a secret out of these servers' arguments and `MCP_` variables in `claude_desktop_config.json` unless you trust the remote machine with it, because Desktop sends both unchanged.
+
 #### Use MCP servers set up on the remote machine
 
-To use an [MCP server](https://code.claude.com/docs/en/mcp.md) from `~/.claude.json` or a project's `.mcp.json` in an SSH session, set it up in those files on the remote machine. Claude Code starts their stdio servers there, so install the commands those servers run on the remote machine. For servers from `claude_desktop_config.json`, see [Limits while Desktop is disconnected](#limits-while-desktop-is-disconnected).
+To use an [MCP server](https://code.claude.com/docs/en/mcp.md) from `~/.claude.json` or a project's `.mcp.json` in an SSH session, set it up in those files on the remote machine. Claude Code starts their stdio servers there, so install the commands those servers run on the remote machine. For servers from `claude_desktop_config.json`, see [MCP servers from `claude_desktop_config.json`](#mcp-servers-from-the-desktop-config-file).
 
 #### Open an SSH session from a link
 
@@ -2361,7 +2378,9 @@ This table shows the desktop app equivalent for common CLI flags. Flags not list
 
 ### Shared configuration
 
-Desktop and CLI read the same configuration files, so your setup carries over:
+For SSH sessions, see [Skills, hooks, and settings from your computer](#skills-hooks-and-settings-from-your-computer) and [Use MCP servers set up on the remote machine](#use-mcp-servers-set-up-on-the-remote-machine).
+
+In local sessions, Desktop and CLI read the same configuration files, so your setup carries over:
 
 * **[CLAUDE.md](https://code.claude.com/docs/en/memory.md)** and `CLAUDE.local.md` files in your project are used by both
 * **[MCP servers](https://code.claude.com/docs/en/mcp.md)** configured in `~/.claude.json` or `.mcp.json` work in both
@@ -2371,7 +2390,7 @@ Desktop and CLI read the same configuration files, so your setup carries over:
 
 #### MCP servers from the Claude Desktop chat app
 
-The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`. The servers from `claude_desktop_config.json` also load in a [WSL session](https://code.claude.com/docs/en/desktop-wsl.md), unless the session [lacks connectors](https://code.claude.com/docs/en/desktop-wsl.md#check-for-the-terminal-and-connectors). In a WSL session, those servers run on Windows.
+The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`. The servers from `claude_desktop_config.json` also load in a [WSL session](https://code.claude.com/docs/en/desktop-wsl.md), unless the session [lacks connectors](https://code.claude.com/docs/en/desktop-wsl.md#check-for-the-terminal-and-connectors). In a WSL session, those servers run on Windows. In an SSH session, most of them start on the remote machine: see [MCP servers from `claude_desktop_config.json`](#mcp-servers-from-the-desktop-config-file).
 
 > [!NOTE]
 >

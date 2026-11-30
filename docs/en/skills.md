@@ -524,10 +524,10 @@ Claude Code substitutes `${CLAUDE_SKILL_DIR}` and `${CLAUDE_PROJECT_DIR}` in two
 ---
 name: render-chart
 description: Render a chart from a CSV file
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/render.sh *)
+allowed-tools: Bash("${CLAUDE_SKILL_DIR}/scripts/render.sh" *)
 ---
 
-Run `${CLAUDE_SKILL_DIR}/scripts/render.sh <csv-file>` to render the chart.
+Run `"${CLAUDE_SKILL_DIR}/scripts/render.sh" <csv-file>` to render the chart.
 ```
 
 If this skill is installed at `~/.claude/skills/render-chart/`, both occurrences of `${CLAUDE_SKILL_DIR}` expand to that directory. The `allowed-tools` rule then matches the exact command the skill body tells Claude to run, so the script runs without prompting.
