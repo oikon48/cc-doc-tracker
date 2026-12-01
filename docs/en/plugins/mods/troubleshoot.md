@@ -361,7 +361,7 @@ The mod runs, and a change you made or a value it kept isn't there.
 
 If your plugin was [copied at install](https://code.claude.com/docs/en/plugins/loading.md#in-place-and-copied-plugins), Claude Code runs that copy.
 
-Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`, which reloads when you save.
+Develop with `--plugin-dir` pointed at your working copy, as in `claude --plugin-dir ./first-mod`.
 
 ### A value resets when the module reloads
 

@@ -91,7 +91,7 @@ At the Claude Code prompt, run `/gallery`. A pane opens with `Plain text` in it.
 
 **3. Swap in a sample**
 
-Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Claude Code reloads the module each time you save, so run `/gallery` again to see the new sample.
+Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Run `/gallery` again to see the new sample.
 
 ## Pick an element
 
