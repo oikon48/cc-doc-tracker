@@ -467,6 +467,29 @@ You can also open a second session next to the current session or in a window of
 
 In the split view, the pane you opened or clicked last has focus, and the other pane is dimmed. To change which session a pane shows, click in that pane to give it focus, then click a session in the sidebar. To take the focused session out of the split view, press **Cmd+Ctrl+W** on macOS or **Ctrl+Alt+W** on Windows.
 
+#### Ask Claude to open another session
+
+From a local session, ask Claude to show another local or SSH session in split view. For example, type "Open auth-fix in split view." Requires Claude Desktop v8.23656.0 or later.
+
+You see an approval card first, except for sessions started from this one or when this session is in certain [permission modes](#choose-a-permission-mode):
+
+* **Sessions started from this one**, such as [suggested tasks](#start-a-task-that-claude-suggests): usually no card appears, unless this session is in Plan.
+* **Other sessions**: when this session is in Auto or Bypass permissions, Claude usually opens the session without a card. You still see a card in some cases, such as Auto with the other session in Bypass permissions.
+
+Work that resumes when you open a session yourself also resumes when Claude opens it, in that session's permission mode. One example is a turn interrupted by quitting Desktop.
+
+To stop Claude in local sessions from opening sessions on screen, add this [deny rule](https://code.claude.com/docs/en/permissions.md#manage-permissions) to `~/.claude/settings.json` or your organization's [managed settings](#managed-settings):
+
+```json theme={null}
+{
+  "permissions": {
+    "deny": ["mcp__ccd_window__open_session_in"]
+  }
+}
+```
+
+If your organization sets [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly), ask your administrator to add the rule to managed settings.
+
 #### Run a session in its own worktree
 
 In a project that's a Git repository, turn on **Worktree** before you start a session to run it in its own [Git worktree](https://code.claude.com/docs/en/worktrees.md), an isolated copy of the project. By default, **Worktree** is off and Claude works in the project folder itself. On the [current layout](#check-which-layout-you-have), turn on **Worktree** in the [row under the prompt box](#start-a-session).
