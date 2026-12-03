@@ -164,7 +164,7 @@ async def main():
 
     try:
         async for message in query(
-            prompt="Analyze the auth module and suggest improvements",
+            prompt="Analyze the auth module and suggest how to refactor it to use JWT",
             options=ClaudeAgentOptions(
                 allowed_tools=["Read", "Glob", "Grep"],
             ),
@@ -193,7 +193,7 @@ let sessionId: string | undefined;
 
 try {
   for await (const message of query({
-    prompt: "Analyze the auth module and suggest improvements",
+    prompt: "Analyze the auth module and suggest how to refactor it to use JWT",
     options: { allowedTools: ["Read", "Glob", "Grep"] }
   })) {
     if (message.type === "result") {

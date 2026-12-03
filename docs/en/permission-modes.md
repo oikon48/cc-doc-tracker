@@ -399,7 +399,7 @@ To skip asking the server and always use Claude Code's own classifier requests, 
 
 By default, classifier requests go to Claude Sonnet 5. If `/status` shows `Auto mode server` as `Enabled`, they're sent only for calls outside [the server's review](#server-side-classifier-review).
 
-Find the first row in this table that matches your session. You get that row's model in place of Sonnet 5.
+The following table lists some sessions whose classifier model can differ from Sonnet 5. If more than one row matches, the first applies.
 
 | Your session | Classifier model |
 | - | - |
@@ -923,7 +923,9 @@ Even with an allow rule for `rm`, Claude Code handles the command as a [critical
 
 #### Paths that get the mounted drive prompt
 
-Match the target of your recursive `rm` or `/*` removal against these path shapes, where each placeholder such as `<drive>` or `<name>` stands for exactly one path segment:
+This table lists the path shapes that trigger the mounted drive prompt as the target of a recursive `rm` or `/*` removal.
+
+Each placeholder, such as `<drive>` or `<name>`, stands for exactly one path segment:
 
 | Under | Path shapes that get the prompt | Examples |
 | :- | :- | :- |

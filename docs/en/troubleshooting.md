@@ -11,7 +11,9 @@ source: https://code.claude.com/docs/en/troubleshooting.md
 
 > Fix high CPU or memory usage, hangs, auto-compact thrashing, and search problems in Claude Code, and find the right page for other issues.
 
-This page covers performance, stability, and search problems once Claude Code is running. For other issues, start with the page that matches where you're stuck:
+This page covers performance, stability, and search problems once Claude Code is running.
+
+The following table shows which page covers other issues:
 
 | Symptom | Go to |
 | :- | :- |
