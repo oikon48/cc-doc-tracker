@@ -209,7 +209,7 @@ Each interface has its own control for switching permission modes during a sessi
 > | UI label | Mode |
 > | :- | :- |
 > | Manual | `default` |
-> | Edit automatically | `acceptEdits` |
+> | Accept edits | `acceptEdits` |
 > | Plan | `plan` |
 > | Auto | `auto` |
 > | Bypass permissions | `bypassPermissions` |
@@ -217,7 +217,7 @@ Each interface has its own control for switching permission modes during a sessi
 > **As a default**: to pin the permission mode conversations start in, set `claudeCode.initialPermissionMode` in your VS Code user settings to `default`, `manual`, `acceptEdits`, `plan`, or `bypassPermissions`. The setting doesn't accept `auto`; to start in Auto, leave it unset and pick **Auto** from the mode indicator once, as item 2 below describes. The extension starts each new conversation in the first of these that applies:
 >
 > 1. `claudeCode.initialPermissionMode`
-> 2. The mode you last picked from the mode indicator, if it was Manual, Edit automatically, or Auto. Picking Plan or Bypass permissions applies to that conversation only
+> 2. The mode you last picked from the mode indicator, if it was Manual, Accept edits, or Auto. Picking Plan or Bypass permissions applies to that conversation only
 > 3. `permissions.defaultMode` from [managed settings](https://code.claude.com/docs/en/managed-settings.md) or `~/.claude/settings.json`
 > 4. The [built-in default](#which-mode-a-session-starts-in) for your plan, provider, and organization settings
 >

@@ -407,7 +407,7 @@ In a session attached to a remote worker, in a `-p` run, and in the Agent SDK, `
 }
 ```
 
-Opus 5.5 and models released after it ignore this key in your user settings file, `~/.claude/settings.json`. In project, local, and managed settings, and with the `--settings` flag, this key applies to every model.
+To set a default effort level for every model, add the `effortLevel` key to project, local, or managed settings, or to the settings you pass with the `--settings` flag. In your user settings file, `~/.claude/settings.json`, Claude Code ignores this key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models.
 
 ### `enforceAvailableModels`
 

@@ -699,7 +699,7 @@ Claude Code resolves the session's effort level in this order, taking the first 
 
 After an automatic model fallback, see [Effort level after a fallback](#effort-level-after-a-fallback) for the level that applies. For subagents and teammates, see [Effort level of subagents and teammates](#effort-level-of-subagents-and-teammates).
 
-Opus 5.5 and models released after it ignore a top-level `effortLevel` key in your user settings file. A top-level `effortLevel` in project, local, or managed settings, or one passed with the `--settings` flag, applies to every model.
+To set a default effort level for every model, add a top-level `effortLevel` key to project, local, or managed settings, or to the settings you pass with the `--settings` flag. In your user settings file, Claude Code ignores a top-level `effortLevel` key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models.
 
 When you set `low`, `medium`, `high`, or `xhigh` in an interactive session on your machine, you choose how long it lasts by how you confirm it:
 
