@@ -200,7 +200,7 @@ Where a row gives two wordings, the second is the one from before v2.1.331.
 
 ### A file that the watch relies on changed
 
-A watch ends when something changes a file that `gh`, `git`, or `/steward` relies on. Files such as these count:
+When something changes a file that `gh`, `git`, or `/steward` relies on, your watch ends. Check files such as these for changes:
 
 * **Git's settings**: `git push -u`, `git branch -u`, and `git remote add` change them. An editor such as VS Code can also add a setting to `.git/config` when it opens the repository or you switch back to it
 * **`.claude/settings.local.json`**: Claude Code writes it when you answer a permission prompt with "Yes, and don't ask again"
