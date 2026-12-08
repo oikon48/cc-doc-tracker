@@ -1421,7 +1421,10 @@ For example, `cd build && docker compose up` stays sandboxed under a `docker *` 
 
 Excluded commands still go through the regular permission flow. Exclusion is a convenience, not a security boundary: when a tool only needs to write somewhere specific, [`filesystem.allowWrite`](#sandbox-filesystem-allowwrite) keeps it sandboxed.
 
-Entries from the settings scopes the session loads combine into one list unless the sandbox is [admin-required](https://code.claude.com/docs/en/sandboxing.md#repository-settings-under-an-admin-required-sandbox). While it is, Claude Code ignores entries in `.claude/settings.json` and `.claude/settings.local.json`, so a cloned repository can't take commands out of the sandbox. Entries in managed settings, `--settings`, and your `~/.claude/settings.json` still apply, and no managed-only lock covers this list.
+By default, which `excludedCommands` entries apply depends on whether the sandbox is [admin-required](https://code.claude.com/docs/en/sandboxing.md#repository-settings-under-an-admin-required-sandbox):
+
+* **Not admin-required**: entries from the settings scopes the session loads combine into one list.
+* **Admin-required**: Claude Code ignores entries in `.claude/settings.json` and `.claude/settings.local.json`, so a cloned repository can't take commands out of the sandbox. Entries in managed settings, `--settings`, and your `~/.claude/settings.json` still apply.
 
 ### `sandbox.allowUnsandboxedCommands`
 
@@ -4019,7 +4022,7 @@ A name takes effect only when the marketplace is registered on the machine and i
 
 ### `pluginTrustMessage`
 
-Add your organization's own text to the plugin trust warning Claude Code shows before installation, for example to confirm that plugins from your internal marketplace are vetted.
+Add your organization's own text to the plugin trust warning in the `/plugin` details pane, for example to confirm that plugins from your internal marketplace are vetted. Users who [install from a git address](https://code.claude.com/docs/en/plugins/install.md#install-from-a-git-address) see your text after the install succeeds.
 
 * **Scope**: [`Managed`](#scopes)
 * **Type**: string

@@ -294,7 +294,7 @@ Go to [**Organization settings > Capabilities > Remote sessions**](https://claud
 
 **2. Turn on Require trusted devices**
 
-The setting applies to every member of the organization and to Remote Control sessions started after you enable it. Sessions that were already running before the toggle was turned on are not retroactively protected and continue without the device requirement until they end. Per-team or per-project scoping is not available.
+The setting applies to every member of the organization and to Remote Control sessions started after you enable it. Sessions that were already running before the toggle was turned on are not retroactively protected. Per-team or per-project scoping is not available.
 
 **3. Tell members what to expect**
 
@@ -559,6 +559,12 @@ Run `/remote-control` to start a new Remote Control session under the current lo
 ### "Remote Control got an unexpected server response"
 
 The Remote Control server accepted a request but replied in a form this version of Claude Code couldn't read, while creating the remote session or fetching its credentials. Retrying on the same version fails the same way. Run `claude update`, then run `/remote-control` to reconnect.
+
+### "Trusted devices now required — run /remote-control to start a new session"
+
+This message means your Remote Control session started without the [Trusted Devices](#trusted-devices) requirement, and the requirement now applies to you. Your local session keeps running without Remote Control.
+
+If you set `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, check the [Remote Control requirement for these variables](#requirements) before you start a new session. At the Claude Code prompt in your terminal, run `/remote-control` to start a new Remote Control session. Then [open the new session](#connect-from-another-device) from your phone or browser. The new session has a different URL, and your phone or browser might not show the conversation's earlier messages.
 
 ### "Your organization requires Trusted Devices for Remote Control, but this device is not enrolled"
 
