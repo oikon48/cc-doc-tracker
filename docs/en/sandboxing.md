@@ -986,6 +986,16 @@ To keep a new folder from being renamed, move any top-level `HEAD` file or symli
 
 Before v2.1.315, a folder could be deleted with its contents. On an earlier version, [update Claude Code](https://code.claude.com/docs/en/setup.md#update-claude-code).
 
+### Writes to an allowed path fail when your home directory is behind a symlink
+
+If the path to your home directory goes through a symlink, sandboxed commands can't write to `~/` paths that you allow with [`allowWrite`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowwrite), [`permissions.additionalDirectories`](https://code.claude.com/docs/en/settings-reference#permissions-additionaldirectories), or an [`Edit` rule](https://code.claude.com/docs/en/permissions#read-and-edit). On Claude Code v2.1.341 or later, the CLI warns `Sandboxed commands can't write through your symlinked home folder`. To list the affected paths, run `/status` in a CLI session.
+
+To allow the writes, keep your `~/` allow and deny entries and add their real paths. If an administrator manages your sandbox settings, ask them to follow these steps. Update the deny entries before the allowed paths:
+
+1. In your shell, run `cd ~ && /bin/pwd -P` to find your home directory's real path, such as `/data/you`.
+2. For each deny entry that matches, contains, or is inside an allowed path, add that entry's real path beside it. Otherwise the sandbox may not enforce the entry. Check [`denyRead`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-denyread), [`denyWrite`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-denywrite), [`credentials.files`](https://code.claude.com/docs/en/settings-reference#sandbox-credentials-files), and the `Read` and `Edit` deny rules in each [settings file](https://code.claude.com/docs/en/settings.md). In a permission rule, start the real path with `//`, as in `Read(//data/you/work/secrets/**)`.
+3. Add the real path of each allowed `~/` path. For example, add `/data/you/work` beside `~/work` in `allowWrite`, or `Edit(//data/you/work/**)` beside `Edit(~/work/**)`. Do the same for [`allowRead`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread) entries inside those paths.
+
 ### Bubblewrap fails to start inside a container
 
 In an unprivileged container, [bubblewrap](#os-level-enforcement) can't mount a fresh `/proc` filesystem, so sandboxed commands fail with a `bwrap` error such as `Can't mount proc on /newroot/proc: Operation not permitted`. Set [`enableWeakerNestedSandbox`](https://code.claude.com/docs/en/settings-reference#sandbox-enableweakernestedsandbox) to `true` so the sandbox bind-mounts the container's existing `/proc` instead. Only use this setting when the outer container already provides the isolation boundary you need, since the setting exposes process information to sandboxed commands that a fresh `/proc` mount would hide.
