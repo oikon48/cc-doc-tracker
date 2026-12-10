@@ -347,6 +347,7 @@ The following table lists error messages and the section or step for each.
 | `Input must be provided either through stdin or as a prompt argument when using --print` | [Command-line errors](#input-must-be-provided-when-using-print) |
 | `Claude Code can't read the keyboard here: stdin is not a terminal` | [Command-line errors](#claude-code-cant-read-the-keyboard-here) |
 | `Claude Code can't prompt here: stdin and stdout are both piped or redirected`, from `claude purge` | [Clear local data](https://code.claude.com/docs/en/claude-directory.md#clear-local-data) |
+| `Couldn't delete 1 item` / `Couldn't delete <N> items`, from `claude purge` | [Finish a failed `claude purge`](https://code.claude.com/docs/en/claude-directory#finish-a-failed-claude-purge) |
 | `Git would use a repository that Claude Code cannot match to this project or to one you trusted` / `Claude Code cannot tell which repository git would use here` | [Workspace trust](https://code.claude.com/docs/en/permissions.md#project-allow-rules-and-workspace-trust) |
 | `Error: Input contained only whitespace` | [Command-line errors](#input-contained-only-whitespace) |
 | `Blank prompt — the message was only whitespace, so nothing was sent to the model.` | [Command-line errors](#input-contained-only-whitespace) |

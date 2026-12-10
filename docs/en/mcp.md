@@ -581,6 +581,7 @@ If the call still doesn't become a task after these checks, use a terminal sessi
 MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-claude-ai) that support them on [protocol revision 2026-07-28](#mcp-client-runtimes). Tool calls can become tasks in these places:
 
 * [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
+* Claude Code's [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md) that you create yourself and run in Anthropic-hosted environments
 * New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, and Team plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in an existing chat on one of those plans, try a new chat.
@@ -599,7 +600,7 @@ Expect calls without tasks in cases such as these, and run a tool that needs tas
 
 * [Project](https://code.claude.com/docs/en/claude-projects.md) threads
 * Incognito chats
-* Claude Code's [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md)
+* Claude Code's cloud scheduled tasks in [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments)
 
 In cloud sessions and chats that have tasks, a [subagent](https://code.claude.com/docs/en/sub-agents.md)'s call can become a task too. This needs a subagent that the main conversation started and that isn't a [fork](https://code.claude.com/docs/en/sub-agents.md#fork-the-current-conversation). The subagent gets the result if the task ends within two minutes. For a longer task, [the result](#mcp-task-results-in-the-cloud) goes to the main conversation.
 
@@ -607,7 +608,7 @@ In cloud sessions and chats that have tasks, a [subagent](https://code.claude.co
 
 When a task asks you a question in a cloud session or chat, select **Allow** on the permission prompt, then answer in the form that opens. If the prompt is denied, or if the form closes before you answer, the task keeps waiting, so ask Claude to show the question again.
 
-You can't answer in the **Cowork** option or in recurring work that you schedule. If Claude reports there, or in any other session or chat, that the question cancelled the task, start the task again from an interactive terminal session.
+You can't answer in the **Cowork** option, in Claude Code's [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md), or in recurring work that you schedule from a chat or from Cowork. If Claude reports there, or in any other session or chat, that the question cancelled the MCP task, start the MCP task again from an interactive terminal session.
 
 #### Check or stop an MCP task in the cloud
 

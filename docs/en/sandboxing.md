@@ -1041,7 +1041,7 @@ On macOS, `git fetch`, `git pull`, and `git push` against an SSH remote can fail
 
 On Linux and WSL2, if the connection fails, check these:
 
-* **The host is allowed on port 22**: an `allowedDomains` entry with no port, such as `"git.example.com"`, covers it
+* **The host is allowed on port 22**: an `allowedDomains` entry with no port, such as `"git.example.com"`, covers it. If your Bitbucket Cloud remote uses `ssh.bitbucket.org`, add that host too, because an entry for `bitbucket.org` doesn't cover it.
 * **Your corporate proxy permits port 22**: if your network requires an upstream proxy, the connection goes through it too
 * **The key is readable as a file**: the sandbox can block the `ssh-agent` socket, and `~/.ssh` is [hidden by default](#credentials-hidden-by-default), apart from its public files. To let Git use a key file, add that file, and `~/.ssh/config` if you use it, to `filesystem.allowRead` in your user settings. Any sandboxed command can then read that key. If your organization [restricts `allowRead` to managed settings](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowmanagedreadpathsonly), ask your administrator.
 

@@ -2209,6 +2209,8 @@ This allows every service under the `com.apple.CoreSimulator.` prefix:
 
 Pre-allow domains for outbound traffic from sandboxed commands, so the sandbox doesn't prompt for them. Wildcards such as `*.example.com` match subdomains, and an optional `:port` suffix limits an entry to one port; an entry without a port matches every port.
 
+A domain entry without a wildcard matches only the exact host it names, so `bitbucket.org` doesn't match `ssh.bitbucket.org`, Bitbucket Cloud's SSH host.
+
 * **Scope**: [`Any file`](#scopes), with [limits on project and local settings](https://code.claude.com/docs/en/sandboxing.md#repository-settings-under-an-admin-required-sandbox). Only managed settings when [`allowManagedDomainsOnly`](#sandbox-network-allowmanageddomainsonly) is set.
 * **Type**: array of strings, each a domain, wildcard pattern, or IP literal, with an optional `:port` suffix
 * **Default**: unset, so your permission mode decides [what happens to each new host](https://code.claude.com/docs/en/sandboxing.md#hosts-outside-your-allowed-domains)
@@ -2229,7 +2231,7 @@ Write IPv6 literals bracketed, with an optional port: `"[::1]"` allows every por
 
 ### `sandbox.network.deniedDomains`
 
-Block domains for outbound traffic from sandboxed commands, using the same wildcard, port, and IPv6 syntax as [`allowedDomains`](#sandbox-network-alloweddomains). A denied domain stays blocked even when an `allowedDomains` entry matches it too.
+Block domains for outbound traffic from sandboxed commands, using the same wildcard, port, and IPv6 syntax as [`allowedDomains`](#sandbox-network-alloweddomains). A denied domain stays blocked even when an `allowedDomains` entry matches it too. A domain entry without a wildcard blocks only the exact host it names, so `bitbucket.org` doesn't block `ssh.bitbucket.org`, Bitbucket Cloud's SSH host. To block both and every other subdomain, list `bitbucket.org` and `*.bitbucket.org`.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: array of strings, each a domain, wildcard pattern, or IP literal, with an optional `:port` suffix
