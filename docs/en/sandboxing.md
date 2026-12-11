@@ -750,12 +750,12 @@ Filesystem and network restrictions are configured through both sandbox settings
 | `sandbox.filesystem.allowRead` | Re-allows reading specific paths within a `denyRead` region or a location that's [hidden by default](#credentials-hidden-by-default) |
 | [`sandbox.filesystem.disabled`](#disable-filesystem-isolation) | Turns the filesystem layer off entirely while keeping network isolation |
 | `Edit` allow rules | Grant write access to specific paths, the same way `sandbox.filesystem.allowWrite` does |
-| `Read` and `Edit` deny rules | Block access to specific files or directories |
+| `Read` and `Edit` deny rules | Add paths to the `denyRead` and `denyWrite` lists, respectively |
 | `WebFetch(domain:...)` allow and deny rules | Control domain access |
 | Sandbox `allowedDomains` | Pre-allows domains for sandboxed commands |
 | Sandbox `deniedDomains` | Blocks specific domains even when a broader `allowedDomains` wildcard would otherwise permit them |
 
-Paths and domains from both sandbox settings and permission rules are merged into the final sandbox configuration.
+Claude Code merges paths and domains from sandbox settings and from these rules in your [`permissions.allow`](https://code.claude.com/docs/en/settings-reference#permissions-allow) and [`permissions.deny`](https://code.claude.com/docs/en/settings-reference#permissions-deny) settings into the final sandbox configuration.
 
 The [claude-code repository's examples directory](https://github.com/anthropics/claude-code/tree/main/examples/settings) includes starter settings configurations for common deployment scenarios, including sandbox-specific examples. Use these as starting points and adjust them to fit your needs.
 

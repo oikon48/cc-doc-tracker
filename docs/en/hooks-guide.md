@@ -916,6 +916,10 @@ This example verifies that tests pass before allowing Claude to stop, and uses t
 }
 ```
 
+> [!NOTE]
+>
+> To let the hook run your tests, add an [allow rule](https://code.claude.com/docs/en/permissions.md#bash) such as `Bash(npm test *)`.
+
 Use prompt hooks when the hook input data alone is enough to make a decision. Use agent hooks when you need to verify something against the actual state of the codebase.
 
 For full configuration options, see [Agent-based hooks](https://code.claude.com/docs/en/hooks.md#agent-based-hooks) in the reference.

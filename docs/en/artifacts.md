@@ -147,7 +147,7 @@ Each link is the artifact's link with an anchor on the end, such as `#overview`.
 
 ### Let someone edit with you
 
-By default, people you give access in an artifact's [share dialog](#share-an-artifact) see each version you publish but can't change the page. On Team and Enterprise plans, you can also make someone an editor. In the share dialog, add a person and select **Editor** as their role.
+On Team and Enterprise plans, you can make someone an editor of an artifact. In its [share dialog](#share-an-artifact), add a person and select **Editor** as their role.
 
 An editor publishes new versions the same way you [update the artifact from another session](#update-an-artifact): they give Claude the artifact's URL, or attach it from [`/artifacts`](#find-an-artifact-again), and Claude pulls the current content and republishes with their changes. Everyone with the page open sees each update live.
 

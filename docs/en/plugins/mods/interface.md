@@ -949,7 +949,8 @@ The [interface gallery](https://code.claude.com/docs/en/plugins/mods/gallery.md)
 | `Shader` | A [backdrop drawn on the GPU](#animate-a-backdrop-with-a-shader) over an `Svg` | Desktop |
 | `Svg` | An SVG document | Desktop, VS Code |
 | `Client` | A region drawn by a second file of yours, for animation and pointer input. That file gets no mods API. It reaches your hooks by posting data, which arrives as a `ui.message` event. If it fails to load, draw, or run, your hooks receive a [`ui.fault`](https://code.claude.com/docs/en/plugins/mods/reference#interface) event. | Terminal, Desktop |
-| `Raster`, `Image` | A [grid of colored cells](#draw-a-grid-of-colored-cells), and a picture | Terminal |
+| `Raster` | A [grid of colored cells](#draw-a-grid-of-colored-cells) | Terminal |
+| `Image` | A [picture](https://code.claude.com/docs/en/plugins/mods/gallery.md#image-and-client). In the Desktop app, requires Claude Code v2.1.337 or later [in the Code tab](https://code.claude.com/docs/en/desktop.md#claude-code-version-in-the-code-tab). | Terminal, Desktop |
 
 > [!NOTE]
 >
