@@ -1957,7 +1957,7 @@ MCP Apps UI resources are entries with a `ui://` URI or the `text/html;profile=m
 
 ## Use skills from MCP servers
 
-With Skills over MCP, a server can provide [skills](https://code.claude.com/docs/en/skills.md) alongside its tools. This works for [claude.ai connectors](#use-mcp-servers-from-claude-ai), [servers you add](#installing-mcp-servers), and [servers from plugins](#plugin-provided-mcp-servers). To serve skills from a server you build, implement the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview), an extension to MCP that defines how servers list and deliver skills. If you also publish a plugin, see [Choose between plugin skills and MCP skills](#choose-between-plugin-skills-and-mcp-skills) to decide where each skill goes.
+With Skills over MCP, a server can provide [skills](https://code.claude.com/docs/en/skills.md) alongside its tools. This works for [claude.ai connectors](#use-mcp-servers-from-claude-ai), [servers you add](#installing-mcp-servers), and [servers from plugins](#plugin-provided-mcp-servers). To serve skills from a server you build, implement the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview), an extension to MCP that defines how servers list and deliver skills.
 
 > [!NOTE]
 >
@@ -2070,16 +2070,13 @@ Normal [resource reads](#use-mcp-resources) from MCP servers are still allowed w
 
 If you publish both a [plugin](https://code.claude.com/docs/en/plugins/overview.md) and an MCP server, put a skill in the plugin when the skill is the same for every user. Serve a skill from the server when the skill's content depends on the user's account with your service, such as the account's organization, role, or settings. To get a plugin skill, users who connect to your server need the plugin too.
 
-Before you choose, compare who can use each kind of skill, how you publish and change it, and which features you can use in it:
-
-| Aspect | [Plugin skill](https://code.claude.com/docs/en/plugins/components.md#skills) | MCP skill |
-| :- | :- | :- |
-| Who can use it | Users who have your plugin [loaded](https://code.claude.com/docs/en/plugins/loading.md#check-which-stage-a-plugin-reached) | Users who connect to your server, if MCP skills are [available to them](#requirements-for-skills-from-mcp-servers) and [your server's skills load](#troubleshoot-mcp-skills) |
-| How you publish it | Save it in the plugin's `skills/` directory | List every file with its SHA-256 digest, as the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) describes |
-| How you change it | Release a [plugin update](https://code.claude.com/docs/en/plugins/publish.md#ship-updates-to-users) | On a server you host, change it there |
-| The `allowed-tools` field and [`!` commands](https://code.claude.com/docs/en/skills#inject-dynamic-context) | You can use them | You can't use them. For other limits, see [Skills from MCP servers](https://code.claude.com/docs/en/skills.md#skills-from-mcp-servers) |
-
 Put each skill in either the plugin or the server, because a skill in both can appear twice. For example, if `my-plugin` and a server that users add as `docs` both have a `pdf` skill, users and Claude can see `my-plugin:pdf` and `docs:pdf`.
+
+Before you serve an MCP skill, check its requirements and limits, for example:
+
+* **Files**: have the server list every file in the skill with its SHA-256 digest, as the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) describes
+* **Features**: you can use the [`allowed-tools` field](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill) and [`!` commands](https://code.claude.com/docs/en/skills#inject-dynamic-context) in a [plugin skill](https://code.claude.com/docs/en/plugins/components.md#skills), but not in an MCP skill. For other unsupported features, see [Skills from MCP servers](https://code.claude.com/docs/en/skills.md#skills-from-mcp-servers).
+* **Availability**: check [which users can use MCP skills](#requirements-for-skills-from-mcp-servers) and [why a server's skills might not load](#troubleshoot-mcp-skills)
 
 ### Troubleshoot MCP skills
 
