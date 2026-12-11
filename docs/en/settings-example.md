@@ -31,7 +31,7 @@ Each example has two tabs. **Copyable settings file** is the file as you'd save 
 
 ## Your own settings
 
-One developer's personal settings. It picks a model and effort, adjusts the terminal, and pre-approves a read-only command and one file read. Everything not listed keeps its default. A file like this goes in `~/.claude/settings.json`, where it applies to every project you open.
+One developer's personal settings. It picks a model and effort, adjusts the terminal, and pre-approves one file read. Everything not listed keeps its default. A file like this goes in `~/.claude/settings.json`, where it applies to every project you open.
 
 > [tab] Copyable settings file
 >
@@ -54,7 +54,6 @@ One developer's personal settings. It picks a model and effort, adjusts the term
 >   "preferredNotifChannel": "terminal_bell",
 >   "permissions": {
 >     "allow": [
->       "Bash(git diff *)",
 >       "Read(~/.zshrc)"
 >     ]
 >   },
@@ -89,10 +88,9 @@ One developer's personal settings. It picks a model and effort, adjusts the term
 >   "spinnerTipsEnabled": false,
 >   // Ring the terminal bell for notifications, such as a finished task or a waiting permission prompt
 >   "preferredNotifChannel": "terminal_bell",
->   // Let Claude Code run git diff and read your .zshrc without asking
+>   // Let Claude Code read your .zshrc without asking
 >   "permissions": {
 >     "allow": [
->       "Bash(git diff *)",
 >       "Read(~/.zshrc)"
 >     ]
 >   },
