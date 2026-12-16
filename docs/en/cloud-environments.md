@@ -72,8 +72,15 @@ On the new-session screen, select the first control in the row under the message
 
 **2. Add or edit an environment**
 
-* **Add an environment**: select **New environment** at the bottom of the menu to open the **New environment** dialog. Fill in the form and select **Add environment**. Your new session then uses the environment you added.
-* **Edit an environment**: find its row under **Cloud**. If **Cloud** is a single row, select it to open the list. If your environment isn't listed under **Cloud**, select the **More** row under that heading. Hover over the environment's row and select the settings icon that appears on its right to open its dialog.
+Where the menu lists your environments depends on where the message box is on your screen:
+
+* **In the middle of the window**: open the **Environments** submenu. To find the **Default** environment, type its name in the search field at the top of the first menu
+* **Anywhere else**: select **Cloud** to open the list, or the **More** row under the **Cloud** heading
+
+Then add or edit an environment:
+
+* **Add an environment**: select **New environment** to open the **New environment** dialog. Fill in the form and select **Add environment**. Your new session then uses the environment you added.
+* **Edit an environment**: hover over the environment's row and select the settings icon that appears on its right to open its dialog.
 
 When you add an environment or edit one of your own, select the dialog's [**Network access**](#network-access), [**Setup script**](#add-a-setup-script), or [**Environment variables**](#set-environment-variables) row to open that setting. After your last change, save with **Add environment** for a new environment or **Save changes** for an existing one. To store an API key outside the session, see [Add network secrets](#add-network-secrets).
 
@@ -89,7 +96,10 @@ LOG_LEVEL=debug
 DATABASE_URL=postgres://localhost:5432/myapp
 ```
 
-A session reads the environment's values into ordinary environment variables that any command Claude runs can read, except `OTEL_*` variables. Claude Code uses those for its own [telemetry export](https://code.claude.com/docs/en/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag) and doesn't pass them to the commands it runs.
+A session reads the environment's values into ordinary environment variables that commands Claude runs can read, with exceptions:
+
+* **`OTEL_*` variables**: Claude Code keeps these for its own [telemetry export](https://code.claude.com/docs/en/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag)
+* **Model provider credentials**: an Anthropic-hosted environment keeps variables such as `ANTHROPIC_API_KEY` from commands
 
 In an Anthropic-hosted environment, a session reads the environment's values when you create it and again each time Claude Code starts in the session's VM afterward, which happens in two cases:
 
@@ -347,7 +357,7 @@ After the Owner saves, the developer starts a new session in the shared environm
 
 ### Fix blocked Claude API calls
 
-Starting December 14, 2026, some Claude API calls your code makes with another organization's credential fail in Anthropic-hosted sessions with **None** or **Limited** [network access](#access-levels). Your Claude Console API keys count as another organization's, because sessions run in your claude.ai organization. Blocked calls include Messages, Files, and [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) requests, and [scheduled task triggers](https://code.claude.com/docs/en/routines.md#trigger-a-scheduled-task).
+Starting the week of December 14, 2026, some Claude API calls your code makes with another organization's credential fail in Anthropic-hosted sessions with **None** or **Limited** [network access](#access-levels). Your Claude Console API keys count as another organization's, because sessions run in your claude.ai organization. Blocked calls include Messages, Files, and [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) requests, and [scheduled task triggers](https://code.claude.com/docs/en/routines.md#trigger-a-scheduled-task).
 
 With an API key, most blocked calls return HTTP 403 with this message:
 
@@ -357,11 +367,35 @@ Access restricted by network policy. Contact IT Administrator.
 
 File uploads and downloads return HTTP 404. Some Managed Agents errors start with `Requests sent from a sandbox with restricted network access` or `The organization that sent this request is not allowed from this sandbox`.
 
-To keep using a Console API key, run your program on your machine, in CI, or on your servers. Then remove the key from these places so sessions stop using it:
+If your program has to run in the session, see [Allow API keys from other organizations](#allow-keys-from-other-organizations). Otherwise, to keep using a Console API key, run your program on your machine, in CI, or on your servers. Then remove the key from these places so sessions stop using it:
 
 * The environment's [variables](#set-environment-variables) and [setup script](#setup-scripts). For a [shared environment](#organization-shared-environments), ask an Owner.
 * The prompts of your [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md)
 * The `.env` files and repositories that sessions use
+
+#### Allow API keys from other organizations
+
+If your program must run in cloud sessions, you can turn on the **Allow API keys and sign-ins from other organizations** setting for the claude.ai organization that runs your sessions. The setting isn't available to every organization or product.
+
+If your program creates or changes Managed Agents resources, skip this setting and run the program outside the session. Many of those requests fail even with the setting on, such as requests that send session events or run a deployment.
+
+> [!WARNING]
+>
+> Turning on this setting isn't recommended, because everyone in the organization loses the security protection that blocks other organizations' credentials. Affected products include:
+>
+> * Claude Code cloud sessions and cloud scheduled tasks
+> * [Cowork](https://claude.com/docs/cowork/overview) cloud sessions that a person, a schedule, or a trigger starts
+> * [Claude Tag](https://claude.com/docs/claude-tag/overview) in Slack
+> * Code execution in Claude chats
+
+Turn on the setting from your plan's **Capabilities** page:
+
+* **Free, Pro, Max, and Ultra**: go to [**Settings > Capabilities**](https://claude.ai/settings/capabilities)
+* **Team and Enterprise**: ask an Owner to turn it on at [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities)
+
+Wait about 15 minutes for the setting to take effect, then start a new session. Turning the setting off takes about as long, and sessions that start or resume before then can keep using other organizations' keys until they [stop](https://code.claude.com/docs/en/claude-code-on-the-web.md#environment-expired).
+
+If you can't turn on the setting, or the calls still fail, run the program outside the session.
 
 ### GitHub proxy
 
