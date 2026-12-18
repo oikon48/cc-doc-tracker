@@ -477,11 +477,11 @@ Unlike most array settings, this key doesn't merge across settings files: the hi
 
 Turn [fast mode](https://code.claude.com/docs/en/fast-mode.md) on for sessions where it's available, for interactive work such as rapid iteration or live debugging where you want speed at a higher cost per token. You don't usually edit this key yourself. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json`, and running it again to turn fast mode off removes the key.
 
-On the Anthropic API, Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](https://code.claude.com/docs/en/fast-mode.md#switch-models-while-fast-mode-is-on). On Google Cloud's Agent Platform, [`/fast` switches you to Fable 5.2](https://code.claude.com/docs/en/fast-mode#use-fast-mode-on-agent-platform) instead and doesn't write this key, and Claude Code ignores a saved `true`.
+On the Anthropic API, Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` there from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](https://code.claude.com/docs/en/fast-mode.md#switch-models-while-fast-mode-is-on). On [Google Cloud's Agent Platform](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-agent-platform) and [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed), `/fast` doesn't write this key, and Claude Code ignores a saved `true`.
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: Boolean
-  * `true`: Claude Code turns fast mode on for sessions where it's available. On Fable 5.2, you must also [run `/fast` while using Fable 5.2](https://code.claude.com/docs/en/fast-mode#switch-models-while-fast-mode-is-on)
+  * `true`: Claude Code turns fast mode on for sessions where it's available. For a saved `true` on Fable 5.2, you must also [run `/fast` while using Fable 5.2](https://code.claude.com/docs/en/fast-mode#switch-models-while-fast-mode-is-on)
   * `false`: fast mode stays off
 * **Default**: unset, so fast mode is off
 * **Per-session overrides**: [`CLAUDE_CODE_DISABLE_FAST_MODE`](https://code.claude.com/docs/en/env-vars) turns fast mode off for one session, and this key can't turn it back on
@@ -669,10 +669,16 @@ For the steps, including how to confirm the setting loaded, see [Report spend at
 
 #### Fields for `modelPricing`
 
+The `modelPricing` key takes two fields:
+
 | Field | Type | What it does |
 | :- | :- | :- |
 | `multiplier` | number greater than 0 and at most 10 | Scales every cost Claude Code computes, whether or not an `overrides` row covers it. Below 1 is a discount, above 1 a markup |
-| `overrides` | map of model ID to a rate object with `input`, `output`, `cacheRead`, and `cacheWrite`, each 0 to 10000 | The USD-per-million-token rates for that model, all four required. `cacheWrite` covers both five-minute and one-hour cache writes. See [Which models a row applies to](#which-models-a-modelpricing-row-applies-to) |
+| `overrides` | map of model ID to a rate object with `input`, `output`, `cacheRead`, `cacheWrite5m`, and `cacheWrite1h`, each 0 to 10000 | The USD-per-million-token rates for that model. See [Which models a row applies to](#which-models-a-modelpricing-row-applies-to) |
+
+Each `overrides` row needs all five rates, except that the legacy `cacheWrite` fills in whichever cache write rate isn't set. Versions before v2.1.334 require `cacheWrite`.
+
+To set Haiku 5.5's [long-prompt rates](https://code.claude.com/docs/en/model-config.md#haiku-5-5-context-window-and-pricing), add a `longPrompt` object to its row, containing `abovePromptTokens: 100000`, `input`, `output`, `cacheRead`, `cacheWrite5m`, and `cacheWrite1h`. Requires v2.1.334 or later.
 
 Claude Code uses a row's rates exactly as you wrote them, without adding the fast-mode surcharge or the [US-only-inference rate](https://platform.claude.com/docs/en/about-claude/pricing). If you also set `multiplier`, Claude Code applies it on top of the row's rates. Claude Code drops a row with a rate it can't parse, or a `multiplier` it can't parse, and keeps the rest; see [Fix a broken settings file](https://code.claude.com/docs/en/settings.md#fix-a-broken-settings-file).
 
@@ -5440,7 +5446,7 @@ A pin is an endpoint variable's value set in a managed [`env`](#env) block. When
 
 * **`"customEndpoint"` sessions**: the variable that names the host, such as `ANTHROPIC_BASE_URL`
 * **Amazon Bedrock**: the AWS SDK's `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_BEDROCK`, and `AWS_ENDPOINT_URL_BEDROCK_RUNTIME` variables when they point outside Bedrock's own service. The session stays under `"bedrock"` rather than `"customEndpoint"`
-* **A gateway sign-in's URL**: the session stays under `"gateway"`, and [`forceLoginGatewayUrl`](#forcelogingatewayurl) also counts as the pin
+* **A gateway sign-in's URL**: the [`forceLoginGatewayUrl`](#forcelogingatewayurl) value in the machine's own managed settings also counts as the pin
 
 Which `env` blocks count as pins depends on where the list is set:
 
