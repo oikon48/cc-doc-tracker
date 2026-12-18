@@ -85,7 +85,7 @@
 - [Set up PR Steward](https://code.claude.com/docs/en/pr-steward-setup.md): Turn on PR Steward for your Claude organization: require reviews, add a repository, set spend limits, and choose when it starts and for which authors
 - [Work with PR Steward on a pull request](https://code.claude.com/docs/en/pr-steward-pull-requests.md): See what PR Steward adds to your GitHub pull request, give it instructions, start or stop it with a comment or a label, and limit what it does for you
 - [What PR Steward can access](https://code.claude.com/docs/en/pr-steward-security.md): Check which GitHub identity, permissions, and repositories PR Steward uses, where its sessions run, and what limits approvals and merges
-- [Troubleshoot PR Steward](https://code.claude.com/docs/en/pr-steward-troubleshooting.md): Fix a PR Steward that didn't start, stopped, or paused on a GitHub pull request, and resolve the messages that an Owner sees while setting it up
+- [Troubleshoot PR Steward](https://code.claude.com/docs/en/pr-steward-troubleshooting.md): Fix a PR Steward that didn't start, stopped, or paused on a GitHub pull request, and resolve the messages that you see while setting it up
 
 ##### Claude Approvals
 
