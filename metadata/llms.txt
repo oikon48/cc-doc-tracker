@@ -334,6 +334,17 @@
 - [Self-hosted environments reference](https://code.claude.com/docs/en/self-hosted-environments-reference.md): Reference for the self-hosted runner and orchestrator: CLI flags, environment variables, and Prometheus metrics.
 - [Verify session identity in self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments-identity.md): Verify the CLAUDE_CODE_SESSION_ACCESS_TOKEN JWT so services on your network can trust requests from sessions in your self-hosted environment.
 
+##### Self-hosted Agent Proxy
+
+- [Self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy.md): Understand the self-hosted Agent Proxy for self-hosted sessions: how requests flow through it, where credentials come from, and its main limits.
+- [Set up the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md): Set up a self-hosted Agent Proxy on a Linux VM, place its key, and point your self-hosted runners at it.
+- [Deploy the self-hosted Agent Proxy to production](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md): Check how runners register through the self-hosted Agent Proxy, plan for open paths and GitHub limits, and run the proxy in a Kubernetes pod.
+- [Credentials for the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials.md): Keep credential values on the self-hosted Agent Proxy's side with secret references, and give the proxy its own AWS or Google Cloud identity.
+- [Request hooks and redaction for the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks.md): Write a request hook for the self-hosted Agent Proxy, redact header and query values in the proxy's checks, or strip headers from requests.
+- [What the self-hosted Agent Proxy sends to Anthropic](https://code.claude.com/docs/en/self-hosted-agent-proxy-data.md): See what a self-hosted Agent Proxy sends to Anthropic: request checks, API calls, and relayed GitHub traffic, and how to keep values out.
+- [Update and troubleshoot the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting.md): Update or roll back the self-hosted Agent Proxy, respond to a leaked key or exposed machine, and look up the errors the proxy shows.
+- [Self-hosted Agent Proxy reference](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference.md): Reference for the self-hosted Agent Proxy: settings, files, service setup, ports, and network.
+
 #### Model and responses
 
 - [Model configuration](https://code.claude.com/docs/en/model-config.md): Configure which model Claude Code uses, effort levels, extended context, and the auto-compact window
