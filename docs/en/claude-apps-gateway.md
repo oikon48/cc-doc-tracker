@@ -40,7 +40,7 @@ A deployed gateway gives you these features:
 * **Credentials**: the upstream API key or cloud credential lives only in your infrastructure. Developers authenticate with corporate SSO and receive [short-lived bearer tokens](https://code.claude.com/docs/en/claude-apps-gateway-config.md#session).
 * **Access control**: your IdP groups map to model allowlists, [managed settings](https://code.claude.com/docs/en/managed-settings.md) policies, and [upstreams](https://code.claude.com/docs/en/claude-apps-gateway-config.md#send-each-team-to-its-own-upstream). The gateway enforces model access server-side and selects each group's managed settings policy, which the CLI applies at the [managed settings tier](https://code.claude.com/docs/en/settings.md#settings-precedence).
 * **Telemetry**: each configured destination receives [OpenTelemetry Protocol (OTLP) metrics](https://code.claude.com/docs/en/monitoring-usage.md) with token counts, model, and user identity by default, with logs and traces as per-destination opt-ins.
-* **Upstream routing**: clients speak the Anthropic Messages API to the gateway, and the gateway translates for each upstream, whether Amazon Bedrock, [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), Google Cloud's Agent Platform, Microsoft Foundry, or the Anthropic API, with failover between them. You can change regions, providers, or failover order without developers noticing or reconfiguring.
+* **Upstream routing**: clients speak the Anthropic Messages API to the gateway, and the gateway translates for each upstream, with failover between them. An upstream can be Amazon Bedrock, [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-apps-gateway-config.md#claude-models-on-google-cloud-anthropic-managed), Google Cloud's Agent Platform, Microsoft Foundry, or the Anthropic API. You can change regions, providers, or failover order without developers noticing or reconfiguring.
 
 ![Diagram showing Claude Code clients and Claude Desktop connecting over HTTPS with bearer tokens to a self-hosted Claude apps gateway inside your infrastructure, which signs users in against your IdP, stores auth state in PostgreSQL, relays telemetry to your OTLP collector, and forwards inference to Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, or the Anthropic API](https://mintcdn.com/claude-code/VbyXug8hBU9UK6oT/images/claude-gateway-architecture.svg?fit=max\&auto=format\&n=VbyXug8hBU9UK6oT\&q=85\&s=9e4f1190fc56718144190a3db61c63af)
 
@@ -62,7 +62,7 @@ Breaking changes to the protocol are announced in advance, but indefinite backwa
 
 ## Quickstart
 
-This quickstart walks the minimal path: register an OAuth client in your IdP, write a `gateway.yaml`, run the gateway alongside Postgres with Docker Compose, and verify sign-in end to end. It uses an Amazon Bedrock upstream. To use Claude Platform on AWS, Google Cloud's Agent Platform, Microsoft Foundry, or the Anthropic API, swap the `upstreams` block as shown in the [configuration reference](https://code.claude.com/docs/en/claude-apps-gateway-config.md#upstreams).
+This quickstart walks the minimal path: register an OAuth client in your IdP, write a `gateway.yaml`, run the gateway alongside Postgres with Docker Compose, and verify sign-in end to end. It uses an Amazon Bedrock upstream. To use another upstream, swap the `upstreams` block as shown in the [configuration reference](https://code.claude.com/docs/en/claude-apps-gateway-config.md#upstreams).
 
 > [!NOTE]
 >
@@ -409,7 +409,7 @@ On a machine with client-side managed settings, the opt-in depends on the sessio
 * **Cowork sessions, and Code tab sessions under a [`cli` policy](https://code.claude.com/docs/en/claude-apps-gateway-config#choose-cli-or-code)**: set the opt-in. For a Code tab session over SSH, set it on the remote host.
 * **Sessions that developers sign in to through `/login`**: each one fetches its policy from the gateway without the opt-in.
 
-Fleets whose [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper) supplies managed settings can't use it: Claude Code never merges parent settings on those fleets, because it reads managed settings from the helper's output alone.
+Fleets whose [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper) supplies managed settings can't use the opt-in: Claude Code doesn't merge parent settings on those fleets.
 
 #### Set the opt-in
 
