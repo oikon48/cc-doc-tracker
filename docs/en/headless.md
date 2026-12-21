@@ -122,6 +122,12 @@ claude -p "Run the test suite in the background and report the result" \
 
 With the default `text` output, Claude Code prints each turn's result. Before v2.1.295, it printed only the last turn's result.
 
+#### Check whether `claude -p` stopped waiting for a subagent
+
+If a `claude -p` run exits with code 0 but its answer is missing a background subagent's work, check stderr for a line that starts with `Background tasks still running`. That line means that Claude Code reached the [10-minute cap on waiting for background work](#background-tasks-at-exit) and stopped the work that the line names.
+
+To make the run wait longer, raise the [`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`](https://code.claude.com/docs/en/env-vars) environment variable, for example `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=1800000 claude -p "<prompt>"` for 30 minutes.
+
 #### Give a long subagent command more time
 
 When a subagent's long command [moves to the background](https://code.claude.com/docs/en/tools-reference.md#foreground-commands-that-move-to-the-background) at its timeout, a `claude -p` run can exit with code 0 before the command finishes.
