@@ -395,13 +395,21 @@ This section answers the questions a security review asks: what data flows throu
 
 ### Data flow
 
+This table shows where each kind of data goes:
+
 | Data | Path | Sent to Anthropic by the gateway |
 | - | - | - |
-| Inference (prompts, completions) | CLI → gateway → your upstream | Only if the Anthropic API is a configured upstream |
+| Inference (prompts, completions) | CLI → gateway → your upstream | Depends on your upstreams, as described after this table |
 | Telemetry (OTLP metrics, plus [opt-in logs and traces](https://code.claude.com/docs/en/claude-apps-gateway-config.md#telemetry)) | CLI → gateway → your collector | Never |
 | Identity (email, groups, sub) | IdP → gateway → CLI; the CLI stamps it on OTLP exports. If you turn on [`forward_user_identity`](https://code.claude.com/docs/en/claude-apps-gateway-config#per-user-identity-headers-for-a-proxy-you-run), the gateway also sends the developer's email and IdP subject as headers to your proxy | Never |
 | Managed settings | Your gateway YAML → CLI | Never |
 | Audit log | Gateway stderr → your aggregator | Never |
+
+To see whether model requests, including prompts, reach Anthropic, check which [upstreams](https://code.claude.com/docs/en/claude-apps-gateway-config.md#upstreams) you configure.
+
+* Anthropic processes requests sent to the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry.
+* On Google Cloud's Agent Platform, [some Claude models](https://support.claude.com/en/articles/18466110-compare-cloud-providers) also require you to turn on sharing prompts and responses with Anthropic.
+* On both Agent Platform and Amazon Bedrock, Covered Models, such as Claude Fable and Mythos models, require [at least 30 days of data retention](https://support.claude.com/en/articles/15425695-covered-models) by default.
 
 ### Threat model summary
 
@@ -441,8 +449,10 @@ The gateway applies per-IP rate limits on the device-grant endpoints, configurab
 
 ### Compliance posture
 
-* **Data residency**: the gateway's own data plane sends nothing to Anthropic unless the Anthropic API is a configured upstream; when it is, your existing data-handling agreement applies to the inference path. Telemetry, audit, identity, and settings go only to the destinations you configure.
-* **Host-process traffic**: the host process is the Claude Code CLI. `claude gateway` runs under the same third-party rules as Amazon Bedrock and Google Cloud's Agent Platform deployments and sends nothing to Anthropic. Before v2.1.227, the host process sent startup telemetry such as product version and platform, which setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` in the container environment turned off. Those releases also sent one `HEAD` request at boot, with no body or credentials, to `/api/hello` on `https://api.anthropic.com`, or on `ANTHROPIC_BASE_URL` when the environment set it, unless the environment also set a proxy variable such as `HTTPS_PROXY` or an mTLS client certificate. They ignored the response, so blocking that request at the egress firewall didn't affect the gateway.
+* **Data residency**: [Data flow](#data-flow) shows where each kind of data goes. When the Anthropic API is a configured upstream, your existing data-handling agreement applies to the inference path.
+* **Host-process traffic**: the host process is the Claude Code CLI. `claude gateway` runs under the same third-party rules as Amazon Bedrock and Google Cloud's Agent Platform deployments and doesn't send telemetry to Anthropic. Before v2.1.227, the host process sent:
+  * **Startup telemetry**, such as product version and platform. Setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` in the container environment turned it off.
+  * **One `HEAD` request at boot**, with no body or credentials, to `/api/hello` on `https://api.anthropic.com`, or on `ANTHROPIC_BASE_URL` when the environment set it. The host process skipped this request when the environment set a proxy variable such as `HTTPS_PROXY` or an mTLS client certificate. It ignored the response, so blocking the request at the egress firewall didn't affect the gateway.
 * **Client analytics**: the CLI disables its own usage analytics and error reporting while signed in to a gateway. Before the first sign-in, the CLI still sends startup events to Anthropic, including on machines whose managed settings force gateway sign-in. To keep those off too, deliver [`DISABLE_TELEMETRY`](https://code.claude.com/docs/en/managed-settings#turn-telemetry-off-for-your-organization) in the same [client-side managed settings](https://code.claude.com/docs/en/claude-apps-gateway-config.md#client-side-managed-settings) that force gateway sign-in.
 * **Error reporting**: the CLI turns error reporting off whenever its model requests go to any endpoint other than Anthropic's first-party API, such as Amazon Bedrock or a custom `ANTHROPIC_BASE_URL`.
 * **Client machines**: developers' CLIs still send WebFetch hostname checks and version checks to Anthropic unless `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` and `skipWebFetchPreflight: true` are set. [Plugin marketplace requests](#plugin-marketplace-requests) have their own off switches. See [data usage](https://code.claude.com/docs/en/data-usage.md).

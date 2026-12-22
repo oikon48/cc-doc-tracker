@@ -170,7 +170,10 @@ Each variable sends the credential in a different HTTP header: `ANTHROPIC_AUTH_T
 
 ### Conflicts with an existing login
 
-Your requests use a gateway credential variable rather than a saved claude.ai login. With `ANTHROPIC_AUTH_TOKEN`, the variable takes precedence immediately. With `ANTHROPIC_API_KEY`, you are prompted once in interactive mode to approve the key before it takes over.
+If you're also signed in to claude.ai, set the gateway variables for the CLI or the [VS Code extension](#vs-code-extension), then finish the switch for your variable:
+
+* **`ANTHROPIC_API_KEY`**: before you send a message, [set it and the base URL in your shell](#set-as-shell-environment-variables), [run `claude`](https://code.claude.com/docs/en/setup), and approve the key [when asked](#troubleshoot-gateway-errors). Until then, interactive sessions and the extension use your login.
+* **`ANTHROPIC_AUTH_TOKEN`**: you're done. It replaces your login right away.
 
 Run `/status` to confirm which credential source is active. If startup shows an auth-conflict warning naming two sources, follow the step that it lists for the credential you want to use. To clear the saved login, run `/logout`. That also clears an API key's approval, so approve the key again afterward.
 

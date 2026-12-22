@@ -23,6 +23,12 @@ This page is generated from the [CHANGELOG.md on GitHub](https://github.com/anth
 
 Run `claude --version` to check your installed version.
 
+**2.1.355**
+
+December 22, 2026
+
+* Bug fixes and reliability improvements
+
 **2.1.354**
 
 December 21, 2026

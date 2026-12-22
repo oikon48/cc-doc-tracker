@@ -326,7 +326,7 @@ Two things keep a key in `.claude/settings.json` from applying for everyone who 
 #### Permission rules combine differently than you expected
 
 * **You chose "Yes, and don't ask again" on a permission prompt but still get prompted for the same tool.** That choice saved an `allow` rule to your local file, and an `allow` rule there doesn't outrank an `ask` rule from a project or managed file; [how permission rules combine](https://code.claude.com/docs/en/permissions.md#settings-precedence) explains the order. In the VS Code extension the approval card lets you pick the destination file, including the project's shared file, which changes the rule for everyone; in the CLI, Claude Code writes only to your local file.
-* **Your organization's allow rules still apply alongside yours.** That's expected: Claude Code merges [`permissions.allow`](https://code.claude.com/docs/en/settings-reference#permissions-allow) across scopes, unless your organization sets [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly).
+* **Your organization's allow rules still apply alongside yours.** That's expected: Claude Code merges [`permissions.allow`](https://code.claude.com/docs/en/settings-reference#permissions-allow) across scopes. If your organization sets [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly), the key limits which of your own rules apply.
 
 ### Exceptions to managed settings precedence
 
