@@ -129,13 +129,12 @@ upstreams:
                                            # (IRSA, EC2/ECS task role, env vars, ~/.aws)
 
 # Models are translated per upstream automatically. The built-in catalog
-# maps claude-opus-4-8 to us.anthropic.claude-opus-4-8 and so on for every
-# Bedrock-supported Claude model. Set false and add a `models:` list to
-# expose only specific models.
+# maps claude-opus-4-8 to us.anthropic.claude-opus-4-8, for example.
+# Set false and add a `models:` list to expose only specific models.
 auto_include_builtin_models: true
 ```
 
-The gateway reads secrets through `${ENV_VAR}` expansion, so you can keep this file in version control. For provisioned-throughput ARNs or non-US regions, add a [`models`](https://code.claude.com/docs/en/claude-apps-gateway-config#models) block.
+The gateway reads secrets through `${ENV_VAR}` expansion, so you can keep this file in version control. For provisioned-throughput ARNs, non-US regions, or [Opus 5.6 and Sonnet 5.6](https://code.claude.com/docs/en/claude-apps-gateway-config.md#offer-a-later-opus-or-sonnet), add a [`models`](https://code.claude.com/docs/en/claude-apps-gateway-config#models) block.
 
 > [!NOTE]
 >

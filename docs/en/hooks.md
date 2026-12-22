@@ -1896,6 +1896,8 @@ This example strips markdown formatting from Claude's responses for a plain-text
 > Save this script to `.claude/hooks/plain-display.ps1` in your project:
 >
 > ```powershell theme={null}
+> # Read and write UTF-8 so non-ASCII text stays intact
+> [Console]::InputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 > $batch = [Console]::In.ReadToEnd() | ConvertFrom-Json
 > $text = $batch.delta -replace '\*\*', '' -replace '`', ''
 > @{

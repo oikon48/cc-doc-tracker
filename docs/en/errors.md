@@ -268,6 +268,8 @@ The following table lists error messages and the section or step for each.
 | `There's an issue with the selected model` | [Request errors](#theres-an-issue-with-the-selected-model) |
 | `The model ... is not available on your <provider> deployment` | Follow the fix in the message. |
 | `Switched to <fallback> because <model> is not available` | [When a model is not available to your account](https://code.claude.com/docs/en/model-config.md#when-a-model-is-not-available-to-your-account) |
+| `The requested model is not available from any serving location permitted for this request` | [Microsoft Foundry troubleshooting](https://code.claude.com/docs/en/microsoft-foundry.md#troubleshooting) |
+| `<model> would run outside your AWS region` | [When a default model would run outside your region](https://code.claude.com/docs/en/amazon-bedrock.md#when-a-default-model-would-run-outside-your-region) |
 | `Model ... is not a recognized model id` | [Request errors](#model-is-not-a-recognized-model-id) |
 | `Model ... not found` | [Request errors](#model-not-found) |
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
@@ -276,9 +278,13 @@ The following table lists error messages and the section or step for each.
 | `Auto mode needs a newer version of Claude Code` | [Request errors](#auto-mode-needs-a-newer-version-of-claude-code) |
 | `Claude Code ... does not support this model; version ... or newer is required` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... or later is required for your organization` | [Request errors](#claude-code-does-not-support-this-model) |
+| `Not supported in this version of Claude Code` | [Version requirements under Model aliases](https://code.claude.com/docs/en/model-config.md#model-aliases) |
 | `Claude Code ... is older than the minimum version required by your organization's policy` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Model ... is restricted by your organization's settings` | [Request errors](#model-is-restricted-by-your-organizations-settings) |
 | `Model ... is not available. Your organization restricts model selection.` | [Request errors](#model-is-restricted-by-your-organizations-settings) |
+| `In order to access this model, your organization or workspace must have data retention enabled` | [Switch to a model available under ZDR](https://code.claude.com/docs/en/zero-data-retention.md#switch-to-a-model-available-under-zdr) |
+| `data retention mode ... is not available for this model` | [Data retention on Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md#data-retention-on-amazon-bedrock) |
+| `Access to this model requires data sharing to be enabled` | [Data sharing on Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md#data-sharing-on-agent-platform) |
 | `Couldn't check whether your account can use this model` | [Setting your model](https://code.claude.com/docs/en/model-config.md#setting-your-model) |
 | `1M context is turned off` | [`CLAUDE_CODE_DISABLE_1M_CONTEXT` variable](https://code.claude.com/docs/en/model-config#turn-off-1m-context) |
 | `Can't switch to the default model` | [Request errors](#cant-switch-to-the-default-model) |
@@ -287,6 +293,7 @@ The following table lists error messages and the section or step for each.
 | `couldn't save it as your default` / `couldn't confirm it was saved as your default` | [Request errors](#couldnt-save-it-as-your-default) |
 | `Advisor is deprecated` / `Advisor turned off` / `The advisor is turned off` | [Advisor tool](https://code.claude.com/docs/en/advisor.md) |
 | `is less capable than the current main model` / `Advisor will not activate on the main model` / `cannot advise` | [Request errors](#advisor-is-less-capable-than-the-current-main-model) |
+| `<model> runs at standard speed · /fast switches to <model>` / `Staying on <model> for fast mode` | [Opus 5.6 and fast mode](https://code.claude.com/docs/en/fast-mode.md#opus-5-6-and-fast-mode) |
 | `Fast mode needs Vertex region global, us or eu` | [Use fast mode on Agent Platform](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-agent-platform) |
 | `thinking.type.enabled is not supported for this model` | [Request errors](#thinking-type-enabled-is-not-supported-for-this-model) |
 | `Effort '<level>' isn't available with thinking turned off on this model` | [Request errors](#effort-isnt-available-with-thinking-turned-off) |
@@ -299,6 +306,8 @@ The following table lists error messages and the section or step for each.
 | `API Error: 400 orphaned tool_result in conversation history` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `API Error: 400 duplicate tool_use ID in conversation history` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `Invalid data in redacted_thinking block` | [Request errors](#invalid-data-in-redacted-thinking-block) |
+| `Opus 5.6 has stronger safeguards that can block biology research` | [Setting your model](https://code.claude.com/docs/en/model-config.md#setting-your-model) |
+| `Claude can't use thinking from another organization` | [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#account-bound-thinking) |
 | `If other sessions work and this one keeps failing, start a new session` | [Retry unchanged, then without earlier thinking](https://code.claude.com/docs/en/llm-gateway-protocol.md#retry-unchanged-then-without-earlier-thinking), on the LLM gateway protocol page |
 | `[Unsupported tool content removed]` | [Request errors](#unsupported-tool-content-removed) |
 | `role 'system' must precede an 'assistant' message` | [Request errors](#role-system-must-precede-an-assistant-message) |
@@ -309,10 +318,12 @@ The following table lists error messages and the section or step for each.
 | `Claude Code is unable to respond to this request, which appears to violate our Usage Policy` | [Request errors](#usage-policy-refusal) |
 | `<model>'s safeguards flagged this message` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
 | `<model>'s safeguards flagged this session` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
+| `<model>'s cryptanalysis safeguards flagged this message` | [Fallback for cryptanalysis flags](https://code.claude.com/docs/en/model-config.md#fallback-for-cryptanalysis-flags) |
 | `The Cyber Verification Program is not available with the data retention setting of this session` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude) |
 | `<model>'s safeguards flagged an image in this session` / `The flag was for an image.` | Follow the fix in the message. |
 | `<model> has safety measures that flagged this message for a cybersecurity topic` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
 | `` Details: `[reasoning_extraction]` `` | [Request errors](#safeguards-flagged-a-request-for-claudes-reasoning) |
+| `` Details: `[cryptanalysis]` `` | [Model configuration](https://code.claude.com/docs/en/model-config.md#fallback-for-cryptanalysis-flags) |
 | `API Error: Output blocked by content filtering policy` | [Request errors](#output-blocked-by-content-filtering-policy) |
 | `Installation was killed before it could finish (exit code 137)` | [Troubleshoot installation and login](https://code.claude.com/docs/en/troubleshoot-install.md#installation-was-killed-before-it-could-finish) |
 | `The connection dropped while downloading the update` | [Troubleshoot installation and login](https://code.claude.com/docs/en/troubleshoot-install.md#the-connection-dropped-while-downloading-the-update) |
@@ -402,6 +413,11 @@ The following table lists error messages and the section or step for each.
 | `Could not find merge-base with <branch>` | [Command-line errors](#could-not-find-merge-base-with-the-base-branch) |
 | `Your checkout has no branches (detached HEAD only)` | [Command-line errors](#your-checkout-has-no-branches) |
 | `but its shell has moved to`, from `/code-review ultra` or `/ultrareview` | Start a new session in the repository you want reviewed. |
+| `/big-bets needs auto mode` | [Auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) |
+| `/big-bets isn't available on your plan` / `/big-bets isn't available on Standard seats` / `/big-bets isn't available for your account yet` / `/big-bets needs a Max, Ultra, or Enterprise plan, or a Premium Team seat` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
+| `Ask your admin to turn on /big-bets` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
+| `Your organization doesn’t allow this upload`, from `/big-bets` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
+| `/big-bets couldn’t start` / `/big-bets seems to have stopped` / `/big-bets ended without a results link` | [Find high-value work with `/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) |
 | `Ultrareview clones <owner>/<repo> in the cloud with the GitHub account connected to your Claude account, and none is connected` | [Command-line errors](#no-github-account-is-connected-to-your-claude-account) |
 | `Your connected GitHub account can't see <owner>/<repo>` | [Command-line errors](#your-connected-github-account-cant-see-the-repository) |
 | `The GitHub App preflight failed transiently (network or service hiccup) — retry in a moment to start from GitHub instead` | [Command-line errors](#the-github-app-preflight-failed-transiently) |
@@ -1714,9 +1730,9 @@ Before v2.1.238, Claude Code sent the app the `run /login` messages listed under
 
 ### OAuth token revoked or expired
 
-Your saved login is no longer valid. A revoked token means you signed out everywhere or an admin removed access; an expired token means the automatic refresh failed mid-session.
+Your saved login is no longer valid.
 
-Both messages report a rejection the API returned for a request Claude Code sent. When the saved login has already been cleared after a failed refresh, see [Login expired](#login-expired) instead. If you authenticate with a long-lived token in [`CLAUDE_CODE_OAUTH_TOKEN`](https://code.claude.com/docs/en/env-vars), you see the same messages when that token expires or is revoked.
+When the saved login has already been cleared after a failed refresh, see [Login expired](#login-expired) instead. If you authenticate with a long-lived token in [`CLAUDE_CODE_OAUTH_TOKEN`](https://code.claude.com/docs/en/env-vars), you see the same messages when that token expires or is revoked.
 
 ```text theme={null}
 OAuth token revoked · Please run /login
@@ -3461,7 +3477,10 @@ The model's safety measures flagged content in the conversation as a cybersecuri
 API Error: Opus 4.8's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work. Send feedback with /feedback or learn more: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude
 ```
 
-If the message includes the line `` Details: `[reasoning_extraction]` ``, see [Safeguards flagged a request for Claude's reasoning](#safeguards-flagged-a-request-for-claudes-reasoning).
+If the message includes one of these lines, see the section for that flag:
+
+* `` Details: `[reasoning_extraction]` ``: [Safeguards flagged a request for Claude's reasoning](#safeguards-flagged-a-request-for-claudes-reasoning)
+* `` Details: `[cryptanalysis]` ``: [Fallback for cryptanalysis flags](https://code.claude.com/docs/en/model-config.md#fallback-for-cryptanalysis-flags)
 
 This message links to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude), which grants access for legitimate cybersecurity work. Models with [automatic model fallback](https://code.claude.com/docs/en/model-config.md#automatic-model-fallback) print a different message; on Opus 5.5 and Sonnet 5.5 it opens with `<model>'s safeguards flagged this session`. That section also covers when Claude Code switches models instead.
 

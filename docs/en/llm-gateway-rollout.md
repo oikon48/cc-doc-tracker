@@ -200,6 +200,10 @@ Deliver the variables through the `env` block of a [managed settings file](https
 
 Add the conditional variables from the table to the same `env` block.
 
+> [!NOTE]
+>
+> If your organization also uses server-managed settings, they can [take precedence over the managed settings file](https://code.claude.com/docs/en/server-managed-settings.md#settings-precedence). The file's `apiKeyHelper` and [`ANTHROPIC_BASE_URL`](https://code.claude.com/docs/en/server-managed-settings#per-key-exceptions-across-managed-sources) can then stop applying. If Claude Code refuses prompts from developers with a saved claude.ai login, see [When a machine's `apiKeyHelper` isn't in effect](https://code.claude.com/docs/en/server-managed-settings#machine-apikeyhelper-not-in-effect).
+
 Don't include `forceLoginMethod`, `forceLoginOrgUUID`, or `forceLoginGatewayUrl` in managed settings alongside a gateway credential. `forceLoginMethod` or `forceLoginOrgUUID`, with any value, blocks `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `apiKeyHelper` at startup, and developers can't proceed. They see `This machine's managed settings require a first-party login`, or [`Administrator policy requires a Cloud gateway sign-in`](https://code.claude.com/docs/en/errors#administrator-policy-requires-a-cloud-gateway-sign-in) when the file sets `forceLoginMethod` to `"gateway"` or sets `forceLoginGatewayUrl`.
 
 For the credential, distribute one [`apiKeyHelper`](https://code.claude.com/docs/en/llm-gateway-connect#rotate-credentials-with-apikeyhelper) command in the managed settings file as shown above; the command authenticates to your secrets store as the local developer, so each machine receives its own key. Alternatively, deliver each developer their key through your existing secrets process and have them set `ANTHROPIC_AUTH_TOKEN` themselves.

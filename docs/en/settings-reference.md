@@ -437,7 +437,7 @@ For how this key applies to the startup model checks, see [Amazon Bedrock](https
 
 * **Scope**: [`Any file`](#scopes)
 * **Type**: Boolean
-  * `true`: when **Default** would resolve to a model outside `availableModels`, Claude Code resolves it to the first available model in the list
+  * `true`: a non-empty `availableModels` list [applies to **Default** too](https://code.claude.com/docs/en/model-config.md#enforce-the-allowlist-for-the-default-model)
   * `false`: this key doesn't change how **Default** resolves
 * **Default**: `false`
 

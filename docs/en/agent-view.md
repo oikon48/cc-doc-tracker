@@ -607,10 +607,7 @@ When a background session has made code changes in a worktree Claude entered, Cl
 
 * **Commit and push**: Claude commits without asking, and pushes the branch when the repository has a remote.
 * **Draft pull request**: Claude opens one when the task calls for it, and the [`#N` label](#pull-request-status) appears on the row.
-* **Never**: pushing to `main` or `master`, force-pushing, and merging.
 * **Your git instructions take precedence**: if the task, `CLAUDE.md`, or [memory](https://code.claude.com/docs/en/memory.md) says you handle committing or pushing yourself, Claude leaves git to you.
-
-A session editing a checkout it didn't isolate itself still asks before committing or switching branches. This applies when isolation is set to `"none"`, when the worktree move failed, or when the session started inside a worktree that already existed.
 
 Whatever the task, Claude ends the job with a report saying what it did and where the work is: a path, a branch, a pull request, or the answer itself.
 
