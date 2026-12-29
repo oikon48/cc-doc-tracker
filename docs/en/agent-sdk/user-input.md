@@ -99,7 +99,6 @@ import asyncio
 
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 from claude_agent_sdk.types import (
-    HookMatcher,
     PermissionResultAllow,
     PermissionResultDeny,
     ToolPermissionContext,
@@ -130,11 +129,6 @@ async def can_use_tool(
         return PermissionResultDeny(message="User denied this action")
 
 
-# Required workaround: dummy hook keeps the stream open for can_use_tool
-async def dummy_hook(input_data, tool_use_id, context):
-    return {"continue_": True}
-
-
 async def prompt_stream():
     yield {
         "type": "user",
@@ -149,8 +143,9 @@ async def main():
     async for message in query(
         prompt=prompt_stream(),
         options=ClaudeAgentOptions(
+            # Before SDK 0.2.140, also register a PreToolUse hook that returns
+            # {"continue_": True} to keep the input stream open for can_use_tool
             can_use_tool=can_use_tool,
-            hooks={"PreToolUse": [HookMatcher(matcher=None, hooks=[dummy_hook])]},
         ),
     ):
         if isinstance(message, ResultMessage) and message.subtype == "success":
@@ -656,7 +651,7 @@ Save the TypeScript version as `ask.ts` and run it with `npx tsx ask.ts`, or sav
 import asyncio
 
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
-from claude_agent_sdk.types import HookMatcher, PermissionResultAllow
+from claude_agent_sdk.types import PermissionResultAllow
 
 
 def parse_response(response: str, options: list) -> str:
@@ -715,17 +710,13 @@ async def prompt_stream():
     }
 
 
-# Required workaround: dummy hook keeps the stream open for can_use_tool
-async def dummy_hook(input_data, tool_use_id, context):
-    return {"continue_": True}
-
-
 async def main():
     async for message in query(
         prompt=prompt_stream(),
         options=ClaudeAgentOptions(
+            # Before SDK 0.2.140, also register a PreToolUse hook that returns
+            # {"continue_": True} to keep the input stream open for can_use_tool
             can_use_tool=can_use_tool,
-            hooks={"PreToolUse": [HookMatcher(matcher=None, hooks=[dummy_hook])]},
         ),
     ):
         if isinstance(message, ResultMessage) and message.subtype == "success":
